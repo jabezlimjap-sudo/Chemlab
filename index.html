@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boyle's Law Virtual Lab - Grade 10 Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #e8f4f8;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background-color: white;
+            border-radius: 50px;
+            padding: 8px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            margin: 3px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-grow: 1;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .tab i {
+            margin-right: 8px;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+            color: white;
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #e3f2fd;
+        }
+        
+        .tab-content {
+            display: none;
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #0D47A1;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e3f2fd;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2196F3;
+            margin: 18px 0 12px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .law-statement {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196F3;
+            padding: 18px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+        
+        .law-equation {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f5f9ff;
+            border-radius: 10px;
+            border: 2px dashed #2196F3;
+            font-weight: bold;
+        }
+        
+        .experiment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .experiment-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .simulation-panel {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.05);
+        }
+        
+        .simulation-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #0D47A1;
+        }
+        
+        .simulation-title i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        /* Piston Apparatus - Enhanced */
+        .piston-apparatus {
+            position: relative;
+            height: 450px;
+            background-color: #e3f2fd;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #90caf9;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .cylinder {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 380px;
+            background-color: #f5f5f5;
+            border: 3px solid #757575;
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .cylinder-base {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            height: 15px;
+            background-color: #9e9e9e;
+            border-radius: 5px;
+        }
+        
+        .gas-particles {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 194px;
+            height: 300px;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+        
+        .gas-particle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(33, 150, 243, 0.8);
+            box-shadow: 0 0 8px rgba(33, 150, 243, 0.6);
+            transition: all 0.5s ease;
+        }
+        
+        .piston {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 196px;
+            height: 35px;
+            background: linear-gradient(to bottom, #757575 0%, #424242 100%);
+            border-radius: 5px 5px 0 0;
+            transition: bottom 0.6s ease;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            z-index: 2;
+            border-top: 2px solid #bdbdbd;
+        }
+        
+        .piston-rod {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 40px;
+            background-color: #616161;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .weight {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 60px;
+            background-color: #455a64;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+        
+        .pressure-gauge {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 3px solid #2196F3;
+            z-index: 3;
+        }
+        
+        .pressure-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #0D47A1;
+        }
+        
+        .pressure-unit {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .measurement-display {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            z-index: 3;
+        }
+        
+        .measurement-display div {
+            margin: 4px 0;
+            font-weight: 600;
+            color: #0D47A1;
+        }
+        
+        .controls-panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #0D47A1;
+            font-size: 1.1rem;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .slider {
+            flex: 1;
+            height: 10px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(90deg, #bbdefb 0%, #2196F3 100%);
+            border-radius: 8px;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0D47A1;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .value-display {
+            width: 90px;
+            text-align: center;
+            padding: 8px;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #0D47A1;
+            font-size: 1.1rem;
+        }
+        
+        .unit {
+            font-size: 0.85rem;
+            color: #666;
+            margin-left: 3px;
+        }
+        
+        .constant-display {
+            background-color: #e3f2fd;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 18px 0;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .constant-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #0D47A1;
+            margin: 8px 0;
+        }
+        
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .application-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .app-icon {
+            background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+            color: white;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .app-content {
+            padding: 20px;
+        }
+        
+        .app-content h4 {
+            color: #0D47A1;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .reset-btn {
+            display: block;
+            margin: 25px auto;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #2196F3 0%, #0D47A1 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(33, 150, 243, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .student-note {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tab {
+                margin: 2px;
+                padding: 10px 15px;
+                font-size: 0.85rem;
+                min-width: 130px;
+            }
+            
+            .piston-apparatus {
+                height: 380px;
+            }
+            
+            .cylinder {
+                width: 170px;
+                height: 320px;
+            }
+        }
+        
+        .simple-explanation {
+            background-color: #fff3e0;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .experiment-instructions {
+            background-color: #e3f2fd;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .instruction-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .step-number {
+            background-color: #2196F3;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        .law-visualization {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #f5f9ff;
+            border-radius: 10px;
+        }
+        
+        .law-visualization-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .law-visualization-item i {
+            font-size: 2.5rem;
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        
+        .law-arrow {
+            font-size: 1.8rem;
+            color: #2196F3;
+            font-weight: bold;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .bubble {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            position: relative;
+            border: 2px solid #bbdefb;
+        }
+        
+        .bubble:before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #bbdefb;
+        }
+        
+        .bubble:after {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 22px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px transparent;
+            border-bottom: 8px solid #e3f2fd;
+        }
+        
+        .key-term {
+            background-color: #ffecb3;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #5d4037;
+        }
+        
+        /* Enhanced Syringe Experiment */
+        .balloon-experiment-container {
+            position: relative;
+            height: 450px;
+            background-color: #e3f2fd;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #90caf9;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .syringe-setup {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 300px;
+        }
+        
+        .syringe-barrel {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 120px;
+            height: 250px;
+            background-color: #f5f5f5;
+            border: 3px solid #757575;
+            border-radius: 10px 10px 5px 5px;
+            overflow: hidden;
+        }
+        
+        .syringe-plunger {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 100px;
+            height: 230px;
+            background-color: #78909c;
+            border-radius: 5px;
+            transition: height 0.6s ease;
+            cursor: pointer;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+        
+        .syringe-handle {
+            position: absolute;
+            top: -30px;
+            left: 25px;
+            width: 50px;
+            height: 30px;
+            background-color: #616161;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .balloon-container {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .balloon {
+            width: 100px;
+            height: 120px;
+            background-color: #ff4081;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.6s ease;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+        }
+        
+        .balloon:after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background-color: #ff4081;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .balloon-string {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            width: 2px;
+            height: 80px;
+            background-color: #666;
+            transform: translateX(-50%);
+        }
+        
+        /* Enhanced Diving Bell Experiment */
+        .diving-bell-experiment {
+            position: relative;
+            height: 450px;
+            background-color: #e3f2fd;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #90caf9;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .ocean-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #4fc3f7 0%, #0288d1 30%, #01579b 70%, #002171 100%);
+        }
+        
+        .water-surface {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.2);
+            animation: wave 3s infinite ease-in-out;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+        
+        .diving-bell {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 150px;
+            background-color: #ff9800;
+            border-radius: 10px 10px 0 0;
+            transition: all 0.6s ease;
+            border: 3px solid #f57c00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .air-bubble {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float-up 4s infinite linear;
+        }
+        
+        @keyframes float-up {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+        
+        .depth-indicator {
+            position: absolute;
+            right: 20px;
+            top: 100px;
+            width: 40px;
+            height: 250px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px solid #2196F3;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .depth-water {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background-color: #0288d1;
+            transition: height 0.6s ease;
+        }
+        
+        .depth-marker {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #666;
+        }
+        
+        .depth-value {
+            position: absolute;
+            right: 50px;
+            top: 100px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #0D47A1;
+            z-index: 3;
+        }
+        
+        .experiment-description {
+            background-color: #f5f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .data-panel {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        
+        .data-label {
+            font-weight: 600;
+            color: #0D47A1;
+        }
+        
+        .data-value {
+            font-weight: bold;
+            color: #2196F3;
+        }
+        
+        .science-fact {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #ffb300;
+        }
+        
+        .realistic-note {
+            background-color: #f3e5f5;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            border-left: 4px solid #9c27b0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-flask"></i> Realistic Boyle's Law Virtual Lab</h1>
+            <p class="subtitle">3 Accurate Science Experiments for Grade 10 Students</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="intro">
+                <i class="fas fa-info-circle"></i> What is Boyle's Law?
+            </div>
+            <div class="tab" data-tab="experiment1">
+                <i class="fas fa-flask"></i> Piston Experiment
+            </div>
+            <div class="tab" data-tab="experiment2">
+                <i class="fas fa-wind"></i> Syringe & Balloon
+            </div>
+            <div class="tab" data-tab="experiment3">
+                <i class="fas fa-water"></i> Diving Bell
+            </div>
+            <div class="tab" data-tab="applications">
+                <i class="fas fa-lightbulb"></i> Real-World Examples
+            </div>
+        </div>
+        
+        <div id="intro" class="tab-content active">
+            <h2>What is Boyle's Law? (Grade 10 Level)</h2>
+            <p>Boyle's Law describes how gases behave when they're compressed or expanded. It was discovered by Robert Boyle in 1662 and is one of the fundamental gas laws in chemistry and physics.</p>
+            
+            <div class="student-note">
+                <p><i class="fas fa-star"></i> <strong>Important:</strong> Boyle's Law only applies when the temperature and amount of gas remain constant!</p>
+            </div>
+            
+            <div class="law-statement">
+                <strong>Boyle's Law (Scientific Definition):</strong> For a fixed amount of an ideal gas at constant temperature, the pressure of the gas is inversely proportional to its volume.
+            </div>
+            
+            <div class="law-equation">
+                P₁V₁ = P₂V₂
+            </div>
+            
+            <div class="law-visualization">
+                <div class="law-visualization-item">
+                    <i class="fas fa-arrows-alt-h"></i>
+                    <div>Volume Decreases</div>
+                </div>
+                <div class="law-arrow">⇄</div>
+                <div class="law-visualization-item">
+                    <i class="fas fa-long-arrow-alt-up"></i>
+                    <div>Pressure Increases</div>
+                </div>
+                <div class="law-arrow">⇄</div>
+                <div class="law-visualization-item">
+                    <i class="fas fa-arrows-alt-h fa-rotate-180"></i>
+                    <div>Volume Increases</div>
+                </div>
+                <div class="law-arrow">⇄</div>
+                <div class="law-visualization-item">
+                    <i class="fas fa-long-arrow-alt-down"></i>
+                    <div>Pressure Decreases</div>
+                </div>
+            </div>
+            
+            <h3>Why Does This Happen? (Kinetic Theory)</h3>
+            <div class="bubble">
+                <p>Gas molecules are always moving. When you decrease the volume (squeeze the gas), the molecules hit the container walls more often. More collisions = higher pressure. When you increase the volume, molecules have more space, fewer collisions = lower pressure.</p>
+            </div>
+            
+            <h3>Key Terms for Grade 10</h3>
+            <ul>
+                <li><span class="key-term">Pressure (P)</span> - Force per unit area (measured in atm, kPa, or mmHg)</li>
+                <li><span class="key-term">Volume (V)</span> - Space occupied by gas (measured in L or mL)</li>
+                <li><span class="key-term">Inverse Relationship</span> - As one increases, the other decreases</li>
+                <li><span class="key-term">Constant</span> - Stays the same (temperature & gas amount)</li>
+                <li><span class="key-term">Ideal Gas</span> - Theoretical gas that follows gas laws perfectly</li>
+            </ul>
+            
+            <div class="simple-explanation">
+                <h3><i class="fas fa-brain"></i> Real Gas vs. Ideal Gas</h3>
+                <p><strong>Real gases</strong> (like oxygen, nitrogen) follow Boyle's Law closely at normal temperatures and pressures. At very high pressures or very low temperatures, real gases deviate slightly from the law because molecules have size and attract each other.</p>
+                <p><strong>Ideal gases</strong> are theoretical - they have no volume and no intermolecular forces. They always follow Boyle's Law perfectly.</p>
+            </div>
+        </div>
+        
+        <div id="experiment1" class="tab-content">
+            <h2>Experiment 1: Gas Compression in a Piston</h2>
+            <p>This experiment demonstrates Boyle's Law using a piston-cylinder apparatus. You'll change either volume or pressure and observe the inverse relationship.</p>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-list-ol"></i> Scientific Procedure</h3>
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div><strong>Independent Variable:</strong> Change volume using the slider</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div><strong>Dependent Variable:</strong> Observe how pressure changes automatically</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div><strong>Control Variables:</strong> Temperature (25°C) and gas amount (0.20 moles) stay constant</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div><strong>Data Collection:</strong> Record P×V product - it should remain constant (~10.0 L·atm)</div>
+                </div>
+            </div>
+            
+            <div class="experiment-container">
+                <div class="simulation-panel">
+                    <div class="simulation-title">
+                        <i class="fas fa-flask"></i> <h3>Piston-Cylinder Apparatus</h3>
+                    </div>
+                    
+                    <div class="piston-apparatus" id="piston-apparatus">
+                        <div class="cylinder">
+                            <div class="gas-particles" id="gas-particles"></div>
+                        </div>
+                        <div class="cylinder-base"></div>
+                        <div class="piston" id="piston">
+                            <div class="piston-rod"></div>
+                            <div class="weight" id="weight">5.0 kg</div>
+                        </div>
+                        
+                        <div class="pressure-gauge">
+                            <div class="pressure-value" id="pressure-indicator-value">2.0</div>
+                            <div class="pressure-unit">atm</div>
+                            <div style="font-size:0.75rem; margin-top:5px;">PRESSURE</div>
+                        </div>
+                        
+                        <div class="measurement-display">
+                            <div>Volume: <span id="volume-display">5.0</span> L</div>
+                            <div>Temperature: <span id="temp-display">298</span> K (25°C)</div>
+                            <div>Gas Amount: <span id="moles-display">0.20</span> mol</div>
+                            <div>P × V = <span id="constant-display">10.0</span> L·atm</div>
+                        </div>
+                    </div>
+                    
+                    <div class="data-panel">
+                        <h4><i class="fas fa-table"></i> Boyle's Law Verification</h4>
+                        <div class="data-row">
+                            <div class="data-label">Initial State (P₁V₁):</div>
+                            <div class="data-value" id="initial-state">10.0 L·atm</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Current State (P₂V₂):</div>
+                            <div class="data-value" id="current-state">10.0 L·atm</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Percent Error:</div>
+                            <div class="data-value" id="percent-error">0.0%</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Gas Constant (R):</div>
+                            <div class="data-value">0.0821 L·atm/(mol·K)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls-panel">
+                    <div class="simulation-title">
+                        <i class="fas fa-sliders-h"></i> <h3>Experimental Controls</h3>
+                    </div>
+                    
+                    <div class="realistic-note">
+                        <i class="fas fa-info-circle"></i> <strong>Realistic Physics:</strong> The weight on the piston creates pressure. According to Boyle's Law: P = constant / V
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Gas Volume <span class="unit">(Liters)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="1.0" max="10.0" step="0.1" value="5.0" class="slider" id="volume-slider">
+                            <div class="value-display" id="volume-value">5.0 <span class="unit">L</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">1.0 L = highly compressed, 10.0 L = fully expanded</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Applied Pressure <span class="unit">(Atmospheres)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="0.5" max="5.0" step="0.1" value="2.0" class="slider" id="pressure-slider">
+                            <div class="value-display" id="pressure-value">2.0 <span class="unit">atm</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">0.5 atm = vacuum, 5.0 atm = high pressure</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Temperature <span class="unit">(Kelvin)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="273" max="323" step="1" value="298" class="slider" id="temp-slider" disabled>
+                            <div class="value-display">298 <span class="unit">K</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">Constant for Boyle's Law (25°C = 298 K)</p>
+                    </div>
+                    
+                    <div class="constant-display">
+                        <div>Boyle's Law Constant Check</div>
+                        <div style="font-size: 1rem; color: #666;">P × V = k (should be constant)</div>
+                        <div class="constant-value" id="constant-value">10.00</div>
+                        <div>L·atm (Actual: <span id="actual-constant">10.00</span> L·atm)</div>
+                    </div>
+                    
+                    <button class="reset-btn" id="reset-btn">
+                        <i class="fas fa-redo"></i> Reset to Initial Conditions
+                    </button>
+                    
+                    <div class="science-fact">
+                        <h4><i class="fas fa-microscope"></i> Scientific Observation</h4>
+                        <p>Watch the gas particles: At <strong>high pressure</strong> (small volume), particles move faster and collide more frequently. At <strong>low pressure</strong> (large volume), particles move slower with fewer collisions.</p>
+                        <p>This demonstrates kinetic molecular theory: Pressure is caused by collisions of gas molecules with container walls.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-clipboard-check"></i> Grade 10 Lab Report Questions</h3>
+                <div class="instruction-step">
+                    <div class="step-number">Q1</div>
+                    <div>What happens to pressure when volume is halved (from 10.0 L to 5.0 L)? Calculate using P₁V₁ = P₂V₂.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q2</div>
+                    <div>If the P×V product is 10.0 L·atm at 2.0 atm pressure, what is the volume? Show your calculation.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q3</div>
+                    <div>Why must temperature remain constant for Boyle's Law to apply? What would happen if temperature increased?</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q4</div>
+                    <div>Real gases deviate from Boyle's Law at very high pressures. Why do you think this happens?</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="experiment2" class="tab-content">
+            <h2>Experiment 2: Syringe & Balloon - Creating a Vacuum</h2>
+            <p>This experiment shows how decreasing pressure (creating a partial vacuum) causes a balloon to expand, demonstrating Boyle's Law in a different setup.</p>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-list-ol"></i> Scientific Procedure</h3>
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div><strong>Initial State:</strong> Syringe contains 50 mL of air at atmospheric pressure (1.0 atm)</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div><strong>Action:</strong> Pull plunger to increase volume to 80 mL</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div><strong>Observation:</strong> Pressure decreases, balloon expands to equalize pressure</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div><strong>Calculation:</strong> Verify P₁V₁ = P₂V₂ using measurements</div>
+                </div>
+            </div>
+            
+            <div class="experiment-container">
+                <div class="simulation-panel">
+                    <div class="simulation-title">
+                        <i class="fas fa-wind"></i> <h3>Syringe Vacuum Apparatus</h3>
+                    </div>
+                    
+                    <div class="balloon-experiment-container" id="balloon-experiment">
+                        <div class="syringe-setup">
+                            <div class="syringe-barrel">
+                                <div class="syringe-plunger" id="syringe-plunger">
+                                    <div class="syringe-handle"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="balloon-container">
+                            <div class="balloon" id="balloon">
+                                <div class="balloon-string"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="pressure-gauge" style="top: 25px; left: 25px;">
+                            <div class="pressure-value" id="balloon-pressure">1.0</div>
+                            <div class="pressure-unit">atm</div>
+                            <div style="font-size:0.75rem; margin-top:5px;">PRESSURE</div>
+                        </div>
+                        
+                        <div class="measurement-display" style="bottom: 15px; right: 15px; left: auto;">
+                            <div>Syringe Volume: <span id="syringe-volume">50</span> mL</div>
+                            <div>Balloon Diameter: <span id="balloon-diameter">10.0</span> cm</div>
+                            <div>Balloon Volume: <span id="balloon-volume">0.52</span> L</div>
+                            <div>P × V = <span id="balloon-constant">50.0</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="data-panel">
+                        <h4><i class="fas fa-calculator"></i> Boyle's Law Calculations</h4>
+                        <div class="data-row">
+                            <div class="data-label">Initial Conditions:</div>
+                            <div class="data-value">P₁ = 1.0 atm, V₁ = 50 mL</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Current Conditions:</div>
+                            <div class="data-value">P₂ = <span id="current-pressure">1.0</span> atm, V₂ = <span id="current-volume">50</span> mL</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">P₁V₁ = P₂V₂:</div>
+                            <div class="data-value">1.0 × 50 = <span id="calculated-product">50.0</span></div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Balloon Volume (Sphere):</div>
+                            <div class="data-value">V = (4/3)πr³ = <span id="calculated-balloon-volume">0.52</span> L</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls-panel">
+                    <div class="simulation-title">
+                        <i class="fas fa-sliders-h"></i> <h3>Experimental Controls</h3>
+                    </div>
+                    
+                    <div class="realistic-note">
+                        <i class="fas fa-info-circle"></i> <strong>Realistic Physics:</strong> When you pull the plunger, you increase the volume, decreasing pressure inside. The higher external pressure pushes the balloon to expand.
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Plunger Position <span class="unit">(mL)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="20" max="80" step="1" value="50" class="slider" id="plunger-slider">
+                            <div class="value-display" id="plunger-value">50 <span class="unit">mL</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">20 mL = compressed, 80 mL = expanded</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Atmospheric Pressure <span class="unit">(atm)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="0.5" max="1.5" step="0.1" value="1.0" class="slider" id="atmosphere-slider">
+                            <div class="value-display" id="atmosphere-value">1.0 <span class="unit">atm</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">Sea level = 1.0 atm, High altitude = 0.5 atm</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Balloon Stretchiness</label>
+                        <div class="slider-container">
+                            <input type="range" min="50" max="150" step="1" value="100" class="slider" id="elasticity-slider">
+                            <div class="value-display" id="elasticity-value">100 <span class="unit">%</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">Real balloons have elastic limits</p>
+                    </div>
+                    
+                    <div class="constant-display">
+                        <div>Boyle's Law Verification</div>
+                        <div style="font-size: 1rem; color: #666;">P × V = constant (should be ~50)</div>
+                        <div class="constant-value" id="balloon-constant-value">50.0</div>
+                        <div>mL·atm (Initial: 50.0 mL·atm)</div>
+                    </div>
+                    
+                    <button class="reset-btn" id="balloon-reset-btn">
+                        <i class="fas fa-redo"></i> Reset Experiment
+                    </button>
+                    
+                    <div class="science-fact">
+                        <h4><i class="fas fa-vial"></i> Real Laboratory Connection</h4>
+                        <p>This experiment mimics how a <strong>vacuum pump</strong> works. In real labs, scientists use vacuum pumps to remove air from containers. The same principle is used in <strong>vacuum sealing</strong> food to prevent spoilage by removing air.</p>
+                        <p>Medical syringes work on the opposite principle: pushing the plunger decreases volume, increases pressure, and forces medicine out.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-clipboard-check"></i> Grade 10 Analysis Questions</h3>
+                <div class="instruction-step">
+                    <div class="step-number">Q1</div>
+                    <div>When you pull the plunger to 80 mL, what happens to pressure inside the syringe? Calculate the new pressure using Boyle's Law.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q2</div>
+                    <div>Why does the balloon expand when pressure decreases? Explain in terms of pressure differences.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q3</div>
+                    <div>What would happen at high altitude (0.5 atm atmospheric pressure)? Would the balloon expand more or less?</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q4</div>
+                    <div>Real balloons can burst if expanded too much. What property of the balloon material limits expansion?</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="experiment3" class="tab-content">
+            <h2>Experiment 3: Diving Bell - Pressure Underwater</h2>
+            <p>This experiment demonstrates how water pressure increases with depth and compresses air, showing why scuba divers must understand Boyle's Law for safety.</p>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-list-ol"></i> Scientific Procedure</h3>
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div><strong>Water Pressure:</strong> Increases by 1 atmosphere every 10 meters of depth</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div><strong>Initial State:</strong> At surface: P = 1.0 atm, V = 100% (normal air volume)</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div><strong>Observation:</strong> As bell descends, water pressure increases, air volume decreases</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div><strong>Calculation:</strong> Use Boyle's Law to calculate air volume at different depths</div>
+                </div>
+            </div>
+            
+            <div class="experiment-container">
+                <div class="simulation-panel">
+                    <div class="simulation-title">
+                        <i class="fas fa-water"></i> <h3>Diving Bell Apparatus</h3>
+                    </div>
+                    
+                    <div class="diving-bell-experiment" id="diving-bell-experiment">
+                        <div class="ocean-background">
+                            <div class="water-surface"></div>
+                            <div class="diving-bell" id="diving-bell"></div>
+                        </div>
+                        
+                        <div class="depth-indicator">
+                            <div class="depth-water" id="depth-water"></div>
+                            <div class="depth-marker" style="top: 20%;"><span style="position:absolute; left:45px; color:#666; font-size:0.8rem;">20m</span></div>
+                            <div class="depth-marker" style="top: 40%;"><span style="position:absolute; left:45px; color:#666; font-size:0.8rem;">10m</span></div>
+                            <div class="depth-marker" style="top: 60%;"><span style="position:absolute; left:45px; color:#666; font-size:0.8rem;">Surface</span></div>
+                        </div>
+                        
+                        <div class="depth-value">
+                            Depth: <span id="depth-display">0</span> meters
+                        </div>
+                        
+                        <div class="measurement-display">
+                            <div>Total Pressure: <span id="total-pressure">1.0</span> atm</div>
+                            <div>Water Pressure: <span id="water-pressure-display">0.0</span> atm</div>
+                            <div>Air Volume: <span id="air-volume">100</span> %</div>
+                            <div>P × V = <span id="diving-constant">100.0</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="data-panel">
+                        <h4><i class="fas fa-calculator"></i> Depth-Pressure Calculations</h4>
+                        <div class="data-row">
+                            <div class="data-label">Depth (m):</div>
+                            <div class="data-value">Every 10 m = +1 atm pressure</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Total Pressure:</div>
+                            <div class="data-value">P<sub>total</sub> = 1.0 atm + (depth/10) atm</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">Air Volume:</div>
+                            <div class="data-value">V<sub>2</sub> = (P<sub>1</sub>V<sub>1</sub>) / P<sub>2</sub></div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">At 30 m depth:</div>
+                            <div class="data-value">P = 4.0 atm, V = 25% of surface volume</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls-panel">
+                    <div class="simulation-title">
+                        <i class="fas fa-sliders-h"></i> <h3>Experimental Controls</h3>
+                    </div>
+                    
+                    <div class="realistic-note">
+                        <i class="fas fa-info-circle"></i> <strong>Realistic Physics:</strong> Water is much denser than air (1000× denser). Every 10 meters of seawater adds pressure equal to the entire atmosphere above us.
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Diving Depth <span class="unit">(meters)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="0" max="40" step="1" value="0" class="slider" id="depth-slider">
+                            <div class="value-display" id="depth-value">0 <span class="unit">m</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">0 m = surface, 40 m = recreational dive limit</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Starting Air Volume <span class="unit">(Liters at surface)</span></label>
+                        <div class="slider-container">
+                            <input type="range" min="50" max="150" step="1" value="100" class="slider" id="air-slider">
+                            <div class="value-display" id="air-value">100 <span class="unit">L</span></div>
+                        </div>
+                        <p style="margin-top: 8px; color: #666; font-size: 0.95rem;">Scuba tank = 10-15 L, Diving bell = 100+ L</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Water Type</label>
+                        <select class="slider" id="water-type" style="flex:1; height:36px; border-radius:8px; padding:0 10px; border:1px solid #ccc;">
+                            <option value="1.0">Seawater (1.03 g/mL)</option>
+                            <option value="1.0">Freshwater (1.00 g/mL)</option>
+                        </select>
+                        <div class="value-display" style="width:90px;">Seawater</div>
+                    </div>
+                    
+                    <div class="constant-display">
+                        <div>Boyle's Law Underwater</div>
+                        <div style="font-size: 1rem; color: #666;">P × V = constant (should be ~100)</div>
+                        <div class="constant-value" id="diving-constant-value">100.0</div>
+                        <div>L·atm (Surface: 100.0 L·atm)</div>
+                    </div>
+                    
+                    <button class="reset-btn" id="diving-reset-btn">
+                        <i class="fas fa-redo"></i> Return to Surface
+                    </button>
+                    
+                    <div class="science-fact">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Scuba Diving Safety</h4>
+                        <p><strong>Most important rule:</strong> Never hold your breath while ascending! As pressure decreases, air expands. Holding your breath can cause <strong>lung overexpansion injury</strong> or <strong>arterial gas embolism</strong> (air bubbles in bloodstream).</p>
+                        <p>Divers must exhale continuously during ascent and ascend slowly to allow gases to safely leave tissues.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-clipboard-check"></i> Grade 10 Analysis Questions</h3>
+                <div class="instruction-step">
+                    <div class="step-number">Q1</div>
+                    <div>Calculate the air volume at 20 meters depth if it's 100 L at the surface. Show your work using Boyle's Law.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q2</div>
+                    <div>Why is it dangerous for scuba divers to ascend quickly? Explain using Boyle's Law.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q3</div>
+                    <div>At what depth would air volume be 1/4 of its surface volume? Show your calculation.</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">Q4</div>
+                    <div>How does this experiment demonstrate that pressure increases with depth in fluids?</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="applications" class="tab-content">
+            <h2>Real-World Applications of Boyle's Law</h2>
+            <p>Boyle's Law isn't just theoretical - it's used in medicine, engineering, sports, and everyday technology. Understanding this law helps explain many phenomena around us.</p>
+            
+            <div class="applications-grid">
+                <div class="application-card">
+                    <div class="app-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <div class="app-content">
+                        <h4>Medical Devices</h4>
+                        <p><strong>Syringes:</strong> Pulling plunger increases volume, decreases pressure, drawing fluid in. Pushing decreases volume, increases pressure, forcing fluid out.</p>
+                        <p><strong>Inhalers:</strong> Pressurized canisters use Boyle's Law to deliver measured doses of medication.</p>
+                    </div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <div class="app-content">
+                        <h4>Respiratory Physiology</h4>
+                        <p><strong>Breathing:</strong> Diaphragm contraction increases thoracic volume, decreasing pressure, causing inhalation.</p>
+                        <p><strong>Mechanical Ventilators:</strong> Use controlled pressure changes to assist breathing in hospital patients.</p>
+                    </div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <div class="app-content">
+                        <h4>Diving & Hyperbaric Medicine</h4>
+                        <p><strong>Scuba Diving:</strong> Air compresses with depth, expands during ascent. Divers must manage buoyancy and ascent rates.</p>
+                        <p><strong>Hyperbaric Chambers:</strong> Use increased pressure to treat decompression sickness and promote healing.</p>
+                    </div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="app-content">
+                        <h4>Automotive Engineering</h4>
+                        <p><strong>Internal Combustion Engines:</strong> Compression stroke reduces volume, increases pressure for efficient fuel combustion.</p>
+                        <p><strong>Tire Pressure:</strong> Must be adjusted for temperature changes (hot air expands, cold air contracts).</p>
+                    </div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <div class="app-content">
+                        <h4>Meteorology & Aviation</h4>
+                        <p><strong>Weather Balloons:</strong> Expand as they rise into lower atmospheric pressure, eventually bursting.</p>
+                        <p><strong>Altitude Sickness:</strong> Lower air pressure at high altitudes means less oxygen per breath.</p>
+                    </div>
+                </div>
+                
+                <div class="application-card">
+                    <div class="app-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="app-content">
+                        <h4>Industrial Applications</h4>
+                        <p><strong>Compressed Air Systems:</strong> Used in manufacturing, pneumatics, and tools.</p>
+                        <p><strong>Vacuum Packaging:</strong> Removes air to preserve food and protect sensitive equipment.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="experiment-instructions">
+                <h3><i class="fas fa-tasks"></i> Grade 10 Project: Boyle's Law in Daily Life</h3>
+                <p><strong>Assignment:</strong> Find and document 5 examples of Boyle's Law in your home or community.</p>
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div><strong>Observation:</strong> Identify objects where gas pressure and volume change (spray cans, bicycle pumps, balloons, etc.)</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div><strong>Explanation:</strong> Describe how Boyle's Law applies to each example</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div><strong>Safety Considerations:</strong> Note any safety issues related to pressure changes</div>
+                </div>
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div><strong>Presentation:</strong> Create a poster or digital presentation showing your findings</div>
+                </div>
+            </div>
+            
+            <div class="student-note">
+                <h3><i class="fas fa-graduation-cap"></i> Why This Matters for Grade 10 Science</h3>
+                <p>Understanding Boyle's Law helps you:</p>
+                <ul style="margin-left: 25px; margin-top: 10px;">
+                    <li><strong>Excel in Chemistry & Physics:</strong> Boyle's Law is foundational for gas laws and thermodynamics</li>
+                    <li><strong>Understand Real-World Technology:</strong> From medical equipment to car engines</li>
+                    <li><strong>Stay Safe:</strong> When scuba diving, using compressed air, or working with pressurized containers</li>
+                    <li><strong>Prepare for Higher Studies:</strong> Essential for careers in medicine, engineering, and science</li>
+                </ul>
+                <p style="margin-top: 10px;">Boyle's Law appears on your Grade 10 exams and forms the basis for understanding more complex gas behavior in Chemistry 11 and 12.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="container">
+        <p>Grade 10 Science Virtual Lab - Realistic Boyle's Law Experiments</p>
+        <p>Designed for students aged 14-15 | Aligned with Grade 10 Science Curriculum</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Contains realistic physics simulations, accurate calculations, and grade-appropriate scientific explanations</p>
+    </footer>
+
+    <script>
+        // Enhanced Realistic Boyle's Law Simulations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching functionality
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.getAttribute('data-tab');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === targetTab) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Initialize all experiments
+            initExperiment1();  // Enhanced Piston Experiment
+            initExperiment2();  // Enhanced Syringe & Balloon Experiment
+            initExperiment3();  // Enhanced Diving Bell Experiment
+        });
+        
+        // ========== EXPERIMENT 1: ENHANCED PISTON EXPERIMENT ==========
+        function initExperiment1() {
+            // Realistic constants
+            const BOYLE_CONSTANT = 10.0; // P×V constant in L·atm
+            const INITIAL_VOLUME = 5.0; // Liters
+            const INITIAL_PRESSURE = BOYLE_CONSTANT / INITIAL_VOLUME; // Atmospheres
+            const TEMPERATURE = 298; // Kelvin (25°C)
+            const GAS_CONSTANT = 0.0821; // L·atm/(mol·K)
+            const GAS_MOLES = (INITIAL_PRESSURE * INITIAL_VOLUME) / (GAS_CONSTANT * TEMPERATURE); // Using ideal gas law
+            
+            // State variables
+            let volume = INITIAL_VOLUME;
+            let pressure = INITIAL_PRESSURE;
+            let gasParticles = [];
+            let animationId = null;
+            
+            // DOM Elements
+            const volumeSlider = document.getElementById('volume-slider');
+            const pressureSlider = document.getElementById('pressure-slider');
+            const tempSlider = document.getElementById('temp-slider');
+            const volumeValue = document.getElementById('volume-value');
+            const pressureValue = document.getElementById('pressure-value');
+            const volumeDisplay = document.getElementById('volume-display');
+            const pressureIndicatorValue = document.getElementById('pressure-indicator-value');
+            const tempDisplay = document.getElementById('temp-display');
+            const molesDisplay = document.getElementById('moles-display');
+            const constantDisplay = document.getElementById('constant-display');
+            const constantValue = document.getElementById('constant-value');
+            const actualConstant = document.getElementById('actual-constant');
+            const piston = document.getElementById('piston');
+            const weight = document.getElementById('weight');
+            const gasParticlesContainer = document.getElementById('gas-particles');
+            const resetBtn = document.getElementById('reset-btn');
+            const initialState = document.getElementById('initial-state');
+            const currentState = document.getElementById('current-state');
+            const percentError = document.getElementById('percent-error');
+            
+            // Initialize displays
+            initialState.textContent = `${BOYLE_CONSTANT.toFixed(1)} L·atm`;
+            molesDisplay.textContent = GAS_MOLES.toFixed(2);
+            tempDisplay.textContent = TEMPERATURE;
+            
+            // Initialize gas particles with realistic physics
+            function initGasParticles() {
+                gasParticlesContainer.innerHTML = '';
+                gasParticles = [];
+                
+                // Number of particles proportional to moles of gas (realistic)
+                const particleCount = Math.floor(GAS_MOLES * 100); // Scale factor for visualization
+                
+                for (let i = 0; i < particleCount; i++) {
+                    createGasParticle();
+                }
+            }
+            
+            function createGasParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'gas-particle';
+                
+                // Realistic particle size based on gas type (simulating different molecules)
+                const size = 3 + Math.random() * 4; // Small particles like gas molecules
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position within current gas volume
+                const maxWidth = 194;
+                const maxHeight = 300 * (volume / 10); // Proportional to volume
+                
+                particle.style.left = `${5 + Math.random() * (maxWidth - 10)}px`;
+                particle.style.bottom = `${5 + Math.random() * (maxHeight - 10)}px`;
+                
+                // Color based on speed/pressure (blue shift with pressure)
+                const blueIntensity = Math.min(255, 150 + pressure * 40);
+                particle.style.backgroundColor = `rgb(33, 150, ${blueIntensity})`;
+                
+                // Realistic velocity based on kinetic theory: v ∝ √(T) and random direction
+                // At constant T, speed distribution follows Maxwell-Boltzmann
+                const meanSpeed = 5 + pressure * 3; // Proportional to √(pressure) at constant T
+                const speed = meanSpeed * (0.5 + Math.random()); // Random speed around mean
+                const angle = Math.random() * 2 * Math.PI;
+                
+                particle.vx = Math.cos(angle) * speed;
+                particle.vy = Math.sin(angle) * speed;
+                
+                gasParticlesContainer.appendChild(particle);
+                gasParticles.push({
+                    element: particle,
+                    x: parseFloat(particle.style.left),
+                    y: parseFloat(particle.style.bottom),
+                    vx: particle.vx,
+                    vy: particle.vy,
+                    size: size
+                });
+            }
+            
+            // Realistic particle animation with collisions
+            function animateParticles() {
+                const containerWidth = 194;
+                const containerHeight = 300 * (volume / 10);
+                const particleCollisions = [];
+                
+                gasParticles.forEach((particle, index) => {
+                    // Update position
+                    particle.x += particle.vx * 0.05;
+                    particle.y += particle.vy * 0.05;
+                    
+                    // Wall collisions (perfectly elastic)
+                    if (particle.x <= 2 || particle.x >= containerWidth - particle.size - 2) {
+                        particle.vx *= -1;
+                        particle.x = particle.x <= 2 ? 2 : containerWidth - particle.size - 2;
+                    }
+                    
+                    if (particle.y <= 2 || particle.y >= containerHeight - particle.size - 2) {
+                        particle.vy *= -1;
+                        particle.y = particle.y <= 2 ? 2 : containerHeight - particle.size - 2;
+                    }
+                    
+                    // Update DOM element position
+                    particle.element.style.left = `${particle.x}px`;
+                    particle.element.style.bottom = `${particle.y}px`;
+                    
+                    // Check for particle-particle collisions (simplified)
+                    for (let j = index + 1; j < gasParticles.length; j++) {
+                        const other = gasParticles[j];
+                        const dx = particle.x - other.x;
+                        const dy = particle.y - other.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < (particle.size + other.size) / 2) {
+                            // Simple elastic collision response
+                            const tempVx = particle.vx;
+                            const tempVy = particle.vy;
+                            particle.vx = other.vx;
+                            particle.vy = other.vy;
+                            other.vx = tempVx;
+                            other.vy = tempVy;
+                            
+                            // Move particles apart to prevent sticking
+                            const overlap = (particle.size + other.size) / 2 - distance;
+                            const angle = Math.atan2(dy, dx);
+                            particle.x += Math.cos(angle) * overlap * 0.5;
+                            particle.y += Math.sin(angle) * overlap * 0.5;
+                            other.x -= Math.cos(angle) * overlap * 0.5;
+                            other.y -= Math.sin(angle) * overlap * 0.5;
+                        }
+                    }
+                });
+                
+                animationId = requestAnimationFrame(animateParticles);
+            }
+            
+            // Update piston position and weight based on pressure
+            function updatePistonPosition() {
+                // Piston position: 50px (min volume) to 350px (max volume)
+                const minBottom = 50;
+                const maxBottom = 350;
+                const pistonBottom = minBottom + (volume - 1) * (maxBottom - minBottom) / 9;
+                
+                piston.style.bottom = `${pistonBottom}px`;
+                
+                // Update gas particle container height (proportional to volume)
+                const gasHeight = 300 * (volume / 10);
+                gasParticlesContainer.style.height = `${gasHeight}px`;
+                
+                // Update weight display (proportional to pressure)
+                const weightMass = (pressure * 2.5).toFixed(1);
+                weight.textContent = `${weightMass} kg`;
+            }
+            
+            // Update all displays with realistic values
+            function updateDisplays() {
+                const product = volume * pressure;
+                const error = Math.abs((product - BOYLE_CONSTANT) / BOYLE_CONSTANT * 100);
+                
+                volumeValue.textContent = volume.toFixed(1);
+                pressureValue.textContent = pressure.toFixed(1);
+                volumeDisplay.textContent = volume.toFixed(1);
+                pressureIndicatorValue.textContent = pressure.toFixed(1);
+                constantValue.textContent = product.toFixed(2);
+                constantDisplay.textContent = product.toFixed(1);
+                actualConstant.textContent = product.toFixed(2);
+                currentState.textContent = `${product.toFixed(1)} L·atm`;
+                percentError.textContent = `${error.toFixed(1)}%`;
+                
+                updatePistonPosition();
+                
+                // Update particle speeds based on pressure (kinetic theory)
+                gasParticles.forEach(particle => {
+                    const speed = Math.sqrt(particle.vx * particle.vx + particle.vy * particle.vy);
+                    const newMeanSpeed = 5 + pressure * 3;
+                    const newSpeed = speed > 0 ? (particle.vx / speed) * newMeanSpeed * (0.8 + Math.random() * 0.4) : 0;
+                    particle.vx = (particle.vx / speed) * newSpeed || particle.vx;
+                    particle.vy = (particle.vy / speed) * newSpeed || particle.vy;
+                });
+            }
+            
+            // Volume slider event - realistic response
+            volumeSlider.addEventListener('input', function() {
+                volume = parseFloat(this.value);
+                
+                // Calculate pressure using Boyle's Law: P = k / V
+                pressure = BOYLE_CONSTANT / volume;
+                
+                // Update pressure slider
+                pressureSlider.value = pressure.toFixed(1);
+                
+                // Adjust particle count for density (realistic)
+                const currentParticleCount = gasParticles.length;
+                const targetParticleCount = Math.floor(GAS_MOLES * 100); // Constant moles = constant particles
+                
+                if (targetParticleCount > currentParticleCount) {
+                    for (let i = 0; i < targetParticleCount - currentParticleCount; i++) {
+                        createGasParticle();
+                    }
+                } else if (targetParticleCount < currentParticleCount) {
+                    const particlesToRemove = currentParticleCount - targetParticleCount;
+                    for (let i = 0; i < particlesToRemove; i++) {
+                        if (gasParticles.length > 0) {
+                            const particle = gasParticles.pop();
+                            particle.element.remove();
+                        }
+                    }
+                }
+                
+                updateDisplays();
+            });
+            
+            // Pressure slider event - realistic response
+            pressureSlider.addEventListener('input', function() {
+                pressure = parseFloat(this.value);
+                
+                // Calculate volume using Boyle's Law: V = k / P
+                volume = BOYLE_CONSTANT / pressure;
+                
+                // Update volume slider
+                volumeSlider.value = volume.toFixed(1);
+                
+                updateDisplays();
+            });
+            
+            // Reset button event
+            resetBtn.addEventListener('click', function() {
+                volume = INITIAL_VOLUME;
+                pressure = INITIAL_PRESSURE;
+                
+                volumeSlider.value = volume;
+                pressureSlider.value = pressure.toFixed(1);
+                
+                initGasParticles();
+                updateDisplays();
+            });
+            
+            // Initialize everything
+            initGasParticles();
+            updateDisplays();
+            animateParticles();
+        }
+        
+        // ========== EXPERIMENT 2: ENHANCED SYRINGE & BALLOON ==========
+        function initExperiment2() {
+            // Realistic constants
+            const INITIAL_VOLUME = 50; // mL
+            const INITIAL_PRESSURE = 1.0; // atm
+            const BOYLE_CONSTANT = INITIAL_VOLUME * INITIAL_PRESSURE; // mL·atm
+            const ATMOSPHERIC_PRESSURE = 1.0; // atm at sea level
+            const BALLOON_ELASTIC_LIMIT = 2.5; // Max expansion factor
+            
+            // State variables
+            let syringeVolume = INITIAL_VOLUME;
+            let pressure = INITIAL_PRESSURE;
+            let atmosphericPressure = ATMOSPHERIC_PRESSURE;
+            let elasticity = 100; // Percentage
+            let balloonScale = 1.0;
+            
+            // DOM Elements
+            const plungerSlider = document.getElementById('plunger-slider');
+            const atmosphereSlider = document.getElementById('atmosphere-slider');
+            const elasticitySlider = document.getElementById('elasticity-slider');
+            const plungerValue = document.getElementById('plunger-value');
+            const atmosphereValue = document.getElementById('atmosphere-value');
+            const elasticityValue = document.getElementById('elasticity-value');
+            const syringePlunger = document.getElementById('syringe-plunger');
+            const balloon = document.getElementById('balloon');
+            const balloonPressure = document.getElementById('balloon-pressure');
+            const syringeVolumeDisplay = document.getElementById('syringe-volume');
+            const balloonDiameter = document.getElementById('balloon-diameter');
+            const balloonVolumeDisplay = document.getElementById('balloon-volume');
+            const balloonConstant = document.getElementById('balloon-constant');
+            const balloonConstantValue = document.getElementById('balloon-constant-value');
+            const currentPressure = document.getElementById('current-pressure');
+            const currentVolume = document.getElementById('current-volume');
+            const calculatedProduct = document.getElementById('calculated-product');
+            const calculatedBalloonVolume = document.getElementById('calculated-balloon-volume');
+            const resetBtn = document.getElementById('balloon-reset-btn');
+            
+            // Update experiment with realistic physics
+            function updateBalloonExperiment() {
+                // Calculate pressure inside syringe using Boyle's Law
+                pressure = (BOYLE_CONSTANT / syringeVolume);
+                
+                // Calculate pressure difference (driving force for balloon expansion)
+                const pressureDifference = atmosphericPressure - pressure;
+                
+                // Calculate balloon expansion based on pressure difference and elasticity
+                // Realistic: Balloon expands until internal pressure equals external pressure
+                const maxExpansion = elasticity / 100 * BALLOON_ELASTIC_LIMIT;
+                const expansionFactor = 1.0 + (pressureDifference * 1.5 * (elasticity / 100));
+                balloonScale = Math.min(maxExpansion, Math.max(1.0, expansionFactor));
+                
+                // Update syringe plunger position
+                const plungerHeight = 230 - (syringeVolume - 20) * 3.5;
+                syringePlunger.style.height = `${plungerHeight}px`;
+                
+                // Update balloon size and color
+                balloon.style.transform = `scale(${balloonScale})`;
+                
+                // Change balloon color based on stretch (redder when more stretched)
+                const redValue = Math.min(255, 255 - (balloonScale - 1) * 40);
+                const blueValue = Math.max(64, 128 - (balloonScale - 1) * 30);
+                balloon.style.backgroundColor = `rgb(${redValue}, 64, ${blueValue})`;
+                
+                // Calculate balloon volume (sphere: V = (4/3)πr³)
+                const baseRadius = 5.0; // cm (radius of uninflated balloon)
+                const currentRadius = baseRadius * balloonScale;
+                const balloonVolume = (4/3) * Math.PI * Math.pow(currentRadius, 3) / 1000; // Convert to liters
+                
+                // Update displays with realistic values
+                plungerValue.textContent = syringeVolume;
+                atmosphereValue.textContent = atmosphericPressure.toFixed(1);
+                elasticityValue.textContent = elasticity;
+                balloonPressure.textContent = pressure.toFixed(2);
+                syringeVolumeDisplay.textContent = syringeVolume;
+                balloonDiameter.textContent = (currentRadius * 2).toFixed(1);
+                balloonVolumeDisplay.textContent = balloonVolume.toFixed(2);
+                balloonConstant.textContent = (pressure * syringeVolume).toFixed(1);
+                balloonConstantValue.textContent = (pressure * syringeVolume).toFixed(1);
+                currentPressure.textContent = pressure.toFixed(2);
+                currentVolume.textContent = syringeVolume;
+                calculatedProduct.textContent = (pressure * syringeVolume).toFixed(1);
+                calculatedBalloonVolume.textContent = balloonVolume.toFixed(2);
+                
+                // Visual warning if near elastic limit
+                if (balloonScale > BALLOON_ELASTIC_LIMIT * 0.9) {
+                    balloon.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.7)';
+                } else {
+                    balloon.style.boxShadow = '0 5px 15px rgba(255, 64, 129, 0.3)';
+                }
+            }
+            
+            // Plunger slider event
+            plungerSlider.addEventListener('input', function() {
+                syringeVolume = parseInt(this.value);
+                updateBalloonExperiment();
+            });
+            
+            // Atmospheric pressure slider event
+            atmosphereSlider.addEventListener('input', function() {
+                atmosphericPressure = parseFloat(this.value);
+                updateBalloonExperiment();
+            });
+            
+            // Elasticity slider event
+            elasticitySlider.addEventListener('input', function() {
+                elasticity = parseInt(this.value);
+                updateBalloonExperiment();
+            });
+            
+            // Reset button event
+            resetBtn.addEventListener('click', function() {
+                plungerSlider.value = INITIAL_VOLUME;
+                atmosphereSlider.value = ATMOSPHERIC_PRESSURE;
+                elasticitySlider.value = 100;
+                syringeVolume = INITIAL_VOLUME;
+                atmosphericPressure = ATMOSPHERIC_PRESSURE;
+                elasticity = 100;
+                updateBalloonExperiment();
+            });
+            
+            // Initialize
+            updateBalloonExperiment();
+        }
+        
+        // ========== EXPERIMENT 3: ENHANCED DIVING BELL ==========
+        function initExperiment3() {
+            // Realistic constants
+            const SURFACE_PRESSURE = 1.0; // atm
+            const PRESSURE_INCREASE_PER_METER = 0.1; // atm per 10 m = 0.1 atm/m
+            const INITIAL_AIR_VOLUME = 100; // Liters at surface
+            const BOYLE_CONSTANT = SURFACE_PRESSURE * INITIAL_AIR_VOLUME; // L·atm
+            
+            // State variables
+            let depth = 0; // meters
+            let airVolume = INITIAL_AIR_VOLUME; // liters
+            let waterType = 1.0; // Seawater density factor
+            let airBubbles = [];
+            
+            // DOM Elements
+            const depthSlider = document.getElementById('depth-slider');
+            const airSlider = document.getElementById('air-slider');
+            const waterTypeSelect = document.getElementById('water-type');
+            const depthValue = document.getElementById('depth-value');
+            const airValue = document.getElementById('air-value');
+            const divingBell = document.getElementById('diving-bell');
+            const depthWater = document.getElementById('depth-water');
+            const depthDisplay = document.getElementById('depth-display');
+            const totalPressure = document.getElementById('total-pressure');
+            const waterPressureDisplay = document.getElementById('water-pressure-display');
+            const airVolumeDisplay = document.getElementById('air-volume');
+            const divingConstant = document.getElementById('diving-constant');
+            const divingConstantValue = document.getElementById('diving-constant-value');
+            const resetBtn = document.getElementById('diving-reset-btn');
+            
+            // Create realistic air bubbles
+            function createAirBubbles() {
+                // Clear existing bubbles
+                airBubbles.forEach(bubble => bubble.remove());
+                airBubbles = [];
+                
+                // Create bubbles proportional to air volume
+                const bubbleCount = Math.floor(airVolume / 20);
+                for (let i = 0; i < bubbleCount; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'air-bubble';
+                    
+                    // Realistic bubble size distribution
+                    const size = 3 + Math.random() * 12;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    bubble.style.left = `${15 + Math.random() * 150}px`;
+                    bubble.style.bottom = `${10 + Math.random() * 50}px`;
+                    
+                    // Realistic animation (slower in denser water, faster ascent near surface)
+                    const animationDuration = 3 + Math.random() * 3;
+                    bubble.style.animationDuration = `${animationDuration}s`;
+                    bubble.style.animationDelay = `${Math.random() * 2}s`;
+                    
+                    divingBell.appendChild(bubble);
+                    airBubbles.push(bubble);
+                }
+            }
+            
+            // Update diving bell with realistic physics
+            function updateDivingBellExperiment() {
+                // Calculate total pressure at depth
+                const waterPressure = depth * PRESSURE_INCREASE_PER_METER * waterType;
+                const totalPressureValue = SURFACE_PRESSURE + waterPressure;
+                
+                // Calculate air volume using Boyle's Law: V₂ = (P₁V₁) / P₂
+                const surfaceVolume = parseInt(airSlider.value);
+                const compressedVolume = (SURFACE_PRESSURE * surfaceVolume) / totalPressureValue;
+                airVolume = compressedVolume;
+                
+                // Update diving bell position and size
+                const bellBottom = 150 + depth * 5;
+                const bellHeight = 150 * (airVolume / surfaceVolume);
+                
+                divingBell.style.bottom = `${bellBottom}px`;
+                divingBell.style.height = `${bellHeight}px`;
+                
+                // Update depth water indicator
+                const waterHeight = 50 + (depth / 40) * 200;
+                depthWater.style.height = `${waterHeight}%`;
+                
+                // Update bubble sizes based on pressure (realistic: bubbles expand as they rise)
+                airBubbles.forEach(bubble => {
+                    const currentSize = parseFloat(bubble.style.width);
+                    // Bubbles are smaller at depth due to pressure
+                    const depthFactor = 1 - (depth / 100);
+                    const newSize = Math.max(2, currentSize * (surfaceVolume / airVolume) * depthFactor);
+                    bubble.style.width = `${newSize}px`;
+                    bubble.style.height = `${newSize}px`;
+                });
+                
+                // Update displays with realistic values
+                depthValue.textContent = depth;
+                airValue.textContent = surfaceVolume;
+                depthDisplay.textContent = depth;
+                totalPressure.textContent = totalPressureValue.toFixed(1);
+                waterPressureDisplay.textContent = waterPressure.toFixed(1);
+                airVolumeDisplay.textContent = airVolume.toFixed(0);
+                divingConstant.textContent = (totalPressureValue * airVolume).toFixed(1);
+                divingConstantValue.textContent = (totalPressureValue * airVolume).toFixed(1);
+                
+                // Safety warnings at dangerous depths
+                if (depth > 30) {
+                    divingBell.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.7)';
+                } else if (depth > 20) {
+                    divingBell.style.boxShadow = '0 0 15px rgba(255, 165, 0, 0.7)';
+                } else {
+                    divingBell.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+                }
+            }
+            
+            // Depth slider event
+            depthSlider.addEventListener('input', function() {
+                depth = parseInt(this.value);
+                updateDivingBellExperiment();
+            });
+            
+            // Air volume slider event
+            airSlider.addEventListener('input', function() {
+                createAirBubbles();
+                updateDivingBellExperiment();
+            });
+            
+            // Water type select event
+            waterTypeSelect.addEventListener('change', function() {
+                waterType = parseFloat(this.value);
+                updateDivingBellExperiment();
+            });
+            
+            // Reset button event
+            resetBtn.addEventListener('click', function() {
+                depthSlider.value = 0;
+                airSlider.value = INITIAL_AIR_VOLUME;
+                waterTypeSelect.value = "1.0";
+                depth = 0;
+                waterType = 1.0;
+                createAirBubbles();
+                updateDivingBellExperiment();
+            });
+            
+            // Initialize
+            createAirBubbles();
+            updateDivingBellExperiment();
+        }
+    </script>
+</body>
+</html>
